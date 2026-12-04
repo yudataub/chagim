@@ -105,10 +105,13 @@ function markOwn() { if (OWN) ITEMS.forEach(i => i._own = i._mine || OWN.has(own
 function addMine() {
   if (!window.mineCards || !PAGE.mine) return;
   window.mineCards(PAGE.mine).then(cs => {
+    // fixed items of the page (build_chagim_portals.py ITEMS: [title, href, catalog kind, image]) – e.g. the Hanukkah final
+    // quizzes under "חידונים" (the user, 4.12.2026)
+    cs = (PAGE.mine.items || []).map(x => ({t: x[0], href: x[1], c: x[2], img: x[3] || ""})).concat(cs);
     const have = new Set(ITEMS.map(i => i.files[0].u));
     const add = cs.filter(c => !have.has(c.href) && (!PAGE.keep || PAGE.keep(c.t) || (PAGE.keepHref && PAGE.keepHref.test(c.href)))).map(c => {
       const id = "kt_" + c.href.replace(/^https?:\/\/[^/]+\//, "").replace(/[^\w.-]+/g, "_");   // a Firestore id has no "/"
-      const it = {t: c.t, c: c.game ? "game" : "pres", im: c.img || "", files: [{id, u: c.href, f: c.game ? "game" : "web"}]};
+      const kc = c.c || (c.game ? "game" : "pres"), it = {t: c.t, c: kc, im: c.img || "", files: [{id, u: c.href, f: kc === "game" ? "game" : "web"}]};
       const r = classify(it, PAGE); it._tp = r.tp; it._kd = r.kd; it._gr = r.gr; it._sg = r.sg; it._n = norm(it.t); it._th = thumbOf(it);
       it._own = 1; it._mine = 1; return it;
     });
