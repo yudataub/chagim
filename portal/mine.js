@@ -2,7 +2,7 @@
 // 14.11.2026: "all my pages go into each holiday's page, as the first card; one page per holiday that gathers everything").
 // The works live on the topic pages t/chagim.html and t/chanuka.html (kol/build.py, sections <h2 class="list-h" id=...>).
 // The page reads them from there every time, so a work added to those pages shows here by itself.
-// renderMine(box, {sections: [[page, sectionId], ...], extra: [[emoji, title, line, href], ...]})
+// renderMine(box, {sections: [[page, sectionId], ...], extra: [[emoji, title, line, href], ...], all: href, full: bool})
 (function () {
   const SITE = "https://www.kol-toda.co.il/";
   const cache = {};
@@ -60,8 +60,18 @@
       if (cfg.keep && window.PAGE && PAGE.keep) for (let i = cards.length - 1; i >= 0; i--) if (!PAGE.keep(cards[i].t) && !(PAGE.keepHref && PAGE.keepHref.test(cards[i].href))) cards.splice(i, 1);   // a one-subject page
       cards.sort((a, b) => b.game - a.game);   // games first
       if (!cards.length && !extra) { box.innerHTML = ""; return; }
+      // the holiday pages (the user, 4.12.2026: "takes too much space – enough a row of cards at the start that lead to everything"):
+      // one row of small tiles, a tile per banner and a last one to the full page chagim/rav/ (cfg.full there shows it all)
+      if (!cfg.full) {
+        const xs = (cfg.features ? featuresOf(D[cfg.features], cfg.features) : []).concat(cfg.extra || []);
+        const n = cards.length + xs.length;   // works and banners, as the full page counts
+        box.innerHTML = `<div class="mine mrow"><h2>🌟 משחקים ומצגות של הרב טאוב <small>${n} יצירות</small></h2><div class="mts">` +
+          xs.map(x => `<a class="mt" href="${esc(x[3])}"><span>${x[0]}</span><b>${esc(x[1])}</b></a>`).join("") +
+          (cfg.all ? `<a class="mt all" href="${esc(cfg.all)}"><span>🌟</span><b>כל ${n} היצירות של הרב טאוב ←</b></a>` : "") + "</div></div>";
+        return;
+      }
       const many = cards.length > 8;
-      box.innerHTML = `<div class="mine"><h2>🌟 משחקים ומצגות של הרב טאוב <small>${cards.length ? cards.length + " יצירות" : ""}</small></h2>` +
+      box.innerHTML = `<div class="mine"><h2>🌟 משחקים ומצגות של הרב טאוב <small>${cards.length + (cfg.features ? featuresOf(D[cfg.features], cfg.features).length : 0) + (cfg.extra || []).length} יצירות</small></h2>` +
         (extra ? `<div class="mxs">${extra}</div>` : "") +
         (cards.length ? `<div class="mcs${many ? " folded" : ""}">${cards.map(card).join("")}</div>` +
           (many ? `<button class="mmore" type="button">להציג את כל ${cards.length} היצירות ↓</button>` : "") : "") + "</div>";
