@@ -180,8 +180,12 @@ const SEC = 12;
 function sections(items, gs) {
   const rest = (gs.find(g => g.rest) || gs[gs.length - 1]).k, by = {};   // a material with no part goes to the rest
   items.forEach(i => { const k = (i._sg && i._sg[state.tp]) || rest; (by[k] = by[k] || []).push(i); });
-  return gs.filter(g => by[g.k]).map(g => { const a = by[g.k];
-    return `<section class="sgs" style="--c:${g.c}"><h4><button data-go='{"sg":"${g.k}"}'><span class="em">${g.e}</span>${esc(g.l)}</button><small>${a.length} · ${esc(g.d)}</small></h4>
+  // first a colored card for every part, so the teacher sees at once what the subject holds (the user, 4.12.2026)
+  const used = gs.filter(g => by[g.k]);
+  const cards = used.length > 1 ? `<div class="tiles sgtiles">${used.map(g => `<button class="tile" style="--c:${g.c}" data-jump="${g.k}">
+      <span class="em">${g.e}</span><b>${esc(g.l)}</b>${g.d ? `<i>${esc(g.d)}</i>` : ""}<span class="n"><span>${by[g.k].length.toLocaleString()} חומרים</span></span></button>`).join("")}</div>` : "";
+  return cards + used.map(g => { const a = by[g.k];
+    return `<section class="sgs" id="sg-${g.k}" style="--c:${g.c}"><h4><button data-go='{"sg":"${g.k}"}'><span class="em">${g.e}</span>${esc(g.l)}</button><small>${a.length} · ${esc(g.d)}</small></h4>
       <div class="grid">${a.slice(0, SEC).map(cardHtml).join("")}</div>
       ${a.length > SEC ? `<button class="more" data-go='{"sg":"${g.k}"}'>לכל ${a.length} החומרים ב„${esc(g.l.split(" – ")[0])}”</button>` : ""}</section>`; }).join("");
 }
@@ -220,7 +224,8 @@ function render() {
 
 // ---- events ----
 main.addEventListener("click", e => {
-  const b = e.target.closest("[data-go],[data-quick],[data-home],[data-fav],[data-rate],#more"); if (!b) return;
+  const b = e.target.closest("[data-go],[data-quick],[data-home],[data-fav],[data-rate],[data-jump],#more"); if (!b) return;
+  if (b.dataset.jump) { const s = document.getElementById("sg-" + b.dataset.jump); if (s) s.scrollIntoView({behavior: "smooth", block: "start"}); return; }
   if (b.dataset.rate) {
     const card = b.closest(".card"), k = card.dataset.id, v = +b.dataset.rate, old = MINE[k] || 0, api = window.__ratingsApi;
     if (v === old) return;

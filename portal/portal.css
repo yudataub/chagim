@@ -181,3 +181,6 @@ footer p a{text-decoration:underline}
 .sgs h4 button{font:inherit;font-size:1.25rem;font-weight:800;color:var(--c);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .sgs h4 button:hover{text-decoration:underline}
 .sgs h4 small{font-size:.9rem;font-weight:500;color:#64748b}
+/* the parts' cards at the head of a subject (4.12.2026) */
+.sgtiles{margin:18px 0 6px}
+.sgs{scroll-margin-top:12px}
