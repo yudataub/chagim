@@ -64,16 +64,27 @@
   // Nothing matched -> page.general.
   // groups: the topic's list is split into parts, shown in this order, each with its heading (the user, 4.12.2026: "שירים
   // ממש, הסברים על שירים, שירים לפי נושאים"). A part: {k, l, e, c, d, r?, f?(it, t, kd), p?}; a material goes to the first
-  // part that fits, by p (lower first, default 5); a part with no r and no f takes the rest (it is tried last).
+  // part that fits, by p (lower first, default 5); the part with rest: true (or else the first part with no r and no f) takes the rest.
   const inTopic = (o, it, t) => (o.r ? o.r.test(t) : !!o.tabs) || !!(o.f && o.f(it, t));
   function groupOf(o, it, t, kd) {
     const pr = g => g.p || (g.r || g.f ? 5 : 99);   // the part that takes the rest comes last
     if (!o._gs) o._gs = o.groups.map((g, i) => [g, i]).sort((a, b) => (pr(a[0]) - pr(b[0])) || a[1] - b[1]).map(a => a[0]);
-    const g = o._gs.find(g => (g.r && g.r.test(t)) || (g.f && g.f(it, t, kd)) || (!g.r && !g.f));
+    const g = o._gs.find(g => (g.r && g.r.test(t)) || (g.f && g.f(it, t, kd))) || o.groups.find(g => g.rest) || o.groups.find(g => !g.r && !g.f);
     return g ? g.k : o.groups[o.groups.length - 1].k;
   }
+  // The page's hand sorting (<page>/sort.js, PORTAL.sort({id: "kind|topic:part,topic:part"}), the user 4.12.2026: "כל אחד
+  // למקומו"): every material checked one by one; it wins over the title patterns. A material that came later (not in it)
+  // is sorted by the patterns as before. An empty kind keeps the computed one.
+  function bySort(it, page, t) {
+    const e = page.SORT && it.files && it.files[0] && page.SORT[it.files[0].id]; if (!e) return null;
+    const [k, ts] = e.split("|"), tp = [], sg = {};
+    ts.split(",").forEach(x => { const [a, b] = x.split(":"); if (!tp.includes(a)) tp.push(a); if (b && !sg[a]) sg[a] = b; });
+    if (!tp.length) return null;
+    return {tp, kd: k || kindOf(it, t), gr: gradesOf(it, t), sg};
+  }
   function classify(it, page) {
-    const t = norm(it.t), T = page.TOPICS, kd = kindOf(it, t);
+    const t = norm(it.t), T = page.TOPICS, hand = bySort(it, page, t); if (hand) return hand;
+    const kd = kindOf(it, t);
     const own = T.find(o => o.own && o.tabs.includes(it.tab));
     let tp;
     if (own) tp = [own.k];
@@ -89,6 +100,7 @@
   // English materials: the same pattern on every page
   const ENGLISH = /(?:^|[^a-z])(?:english|freebie|worksheet|the|for|and|of|with|my|your|happy)(?:[^a-z]|$)|אנגלית/;
   const api = {KINDS, GRADES, classify, norm, w, x, any, ENGLISH,
-    topics(make) { const page = root.PAGE || (root.PAGE = {}); page.TOPICS = make(api); return page.TOPICS; }};
+    topics(make) { const page = root.PAGE || (root.PAGE = {}); page.TOPICS = make(api); return page.TOPICS; },
+    sort(map) { const page = root.PAGE || (root.PAGE = {}); page.SORT = map; return map; }};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.PORTAL = api;
 })(typeof window !== "undefined" ? window : globalThis);

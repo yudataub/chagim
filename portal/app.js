@@ -61,6 +61,7 @@ function writeHash(push) {
 }
 // a topic split into parts (topics.js groups): its parts, or null
 const groupsOf = tp => (TP[tp] && TP[tp].groups) || null;
+const restOf = tp => { const gs = groupsOf(tp); return gs ? (gs.find(g => g.rest) || gs[gs.length - 1]).k : ""; };
 function go(patch, push = true) { if ("tp" in patch && patch.tp !== state.tp && !("sg" in patch)) patch = Object.assign({sg: ""}, patch); if (patch.tp && moved(patch.tp, Object.entries(Object.assign({}, state, patch)).filter(e => e[1]))) return; Object.assign(state, patch); shown = 48; writeHash(push); render(); if (push) window.scrollTo({top: isHome() ? 0 : document.querySelector("main").offsetTop - 4}); }
 const isHome = () => !state.q && !state.tp && !state.kd && !state.gr && !state.fav;
 
@@ -121,7 +122,7 @@ function addMine() {
 function match(it, skip) {
   if (state.fav && !FAV.has(keyOf(it))) return false;
   if (skip !== "tp" && state.tp && !it._tp.includes(state.tp)) return false;
-  if (skip !== "sg" && state.sg && state.tp && it._sg[state.tp] !== state.sg) return false;
+  if (skip !== "sg" && state.sg && state.tp && ((it._sg && it._sg[state.tp]) || restOf(state.tp)) !== state.sg) return false;
   if (skip !== "kd" && state.kd && it._kd !== state.kd) return false;
   if (skip !== "gr" && state.gr && !(it._gr.includes(state.gr) || (state.gu && !it._gr.length))) return false;
   if (state.q) { const ws = norm(state.q).split(/\s+/).filter(Boolean); if (!ws.every(w => it._n.includes(w))) return false; }
@@ -177,7 +178,8 @@ function mineFill() { if (window.renderMine && PAGE.mine) window.renderMine(docu
 // first cards and a button to the whole part)
 const SEC = 12;
 function sections(items, gs) {
-  const by = {}; items.forEach(i => (by[i._sg[state.tp]] = by[i._sg[state.tp]] || []).push(i));
+  const rest = (gs.find(g => g.rest) || gs[gs.length - 1]).k, by = {};   // a material with no part goes to the rest
+  items.forEach(i => { const k = (i._sg && i._sg[state.tp]) || rest; (by[k] = by[k] || []).push(i); });
   return gs.filter(g => by[g.k]).map(g => { const a = by[g.k];
     return `<section class="sgs" style="--c:${g.c}"><h4><button data-go='{"sg":"${g.k}"}'><span class="em">${g.e}</span>${esc(g.l)}</button><small>${a.length} · ${esc(g.d)}</small></h4>
       <div class="grid">${a.slice(0, SEC).map(cardHtml).join("")}</div>
@@ -188,7 +190,7 @@ function renderResults() {
   const ct = count(ITEMS.filter(i => match(i, "tp")), i => i._tp), ck = count(ITEMS.filter(i => match(i, "kd")), i => [i._kd]);
   const gBase = ITEMS.filter(i => match(i, "gr")), cg = count(gBase, i => i._gr), noGr = state.gr ? gBase.filter(i => !i._gr.length).length : 0;
   const tp = TP[state.tp], kd = KD[state.kd], gs = groupsOf(state.tp), sgo = gs && gs.find(g => g.k === state.sg);
-  const cs = gs ? count(ITEMS.filter(i => match(i, "sg")), i => [i._sg[state.tp]]) : null;
+  const cs = gs ? count(ITEMS.filter(i => match(i, "sg")), i => [(i._sg && i._sg[state.tp]) || restOf(state.tp)]) : null;
   const head = state.fav ? "♥ השמורים שלי" : state.q ? `חיפוש: „${esc(state.q)}”` : sgo ? `${sgo.e} ${sgo.l}` : tp ? `${tp.e} ${tp.l}` : kd ? `${kd.e} ${kd.l}` : `🎒 ${state.gr}`;
   const subs = [tp && (state.q || state.fav) ? tp.l : "", kd && (tp || state.q || state.fav) ? kd.l : "", state.gr && (tp || kd || state.q || state.fav) ? state.gr : ""].filter(Boolean).join(" · ");
   const chips = (list, cnt, key, cur) => `<button class="chip${cur ? "" : " on"}" data-go='{"${key}":""}'>הכול</button>` +
