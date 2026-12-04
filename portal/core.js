@@ -58,19 +58,33 @@
     return [...out].filter(g => GRADES.includes(g));
   }
 
-  // A topic: {k, l, e, c, d, r?, tabs?, own?}. r = a pattern on the title; tabs = only materials of these catalog tabs
-  // (with no r: every material of them); own = materials of those tabs get this topic alone. Nothing matched -> page.general.
+  // A topic: {k, l, e, c, d, r?, f?, not?, tabs?, own?, groups?}. r = a pattern on the title; f(it, t) = one more way in
+  // (the files too, e.g. a recording of a known song); not = a title pattern that keeps a material out; tabs = only materials
+  // of these catalog tabs (with no r: every material of them); own = materials of those tabs get this topic alone.
+  // Nothing matched -> page.general.
+  // groups: the topic's list is split into parts, shown in this order, each with its heading (the user, 4.12.2026: "שירים
+  // ממש, הסברים על שירים, שירים לפי נושאים"). A part: {k, l, e, c, d, r?, f?(it, t, kd), p?}; a material goes to the first
+  // part that fits, by p (lower first, default 5); a part with no r and no f takes the rest (it is tried last).
+  const inTopic = (o, it, t) => (o.r ? o.r.test(t) : !!o.tabs) || !!(o.f && o.f(it, t));
+  function groupOf(o, it, t, kd) {
+    const pr = g => g.p || (g.r || g.f ? 5 : 99);   // the part that takes the rest comes last
+    if (!o._gs) o._gs = o.groups.map((g, i) => [g, i]).sort((a, b) => (pr(a[0]) - pr(b[0])) || a[1] - b[1]).map(a => a[0]);
+    const g = o._gs.find(g => (g.r && g.r.test(t)) || (g.f && g.f(it, t, kd)) || (!g.r && !g.f));
+    return g ? g.k : o.groups[o.groups.length - 1].k;
+  }
   function classify(it, page) {
-    const t = norm(it.t), T = page.TOPICS;
+    const t = norm(it.t), T = page.TOPICS, kd = kindOf(it, t);
     const own = T.find(o => o.own && o.tabs.includes(it.tab));
     let tp;
     if (own) tp = [own.k];
     else {
-      tp = T.filter(o => !o.own && (!o.tabs || o.tabs.includes(it.tab)) && (o.r ? o.r.test(t) : !!o.tabs)).map(o => o.k);
+      tp = T.filter(o => !o.own && (!o.tabs || o.tabs.includes(it.tab)) && inTopic(o, it, t) && !(o.not && o.not.test(t))).map(o => o.k);
       if (tp.includes("english") && tp.length > 1 && /[א-ת]{3}/.test(t)) tp = tp.filter(k => k !== "english");
       if (!tp.length) tp = [page.general.k];
     }
-    return {tp, kd: kindOf(it, t), gr: gradesOf(it, t)};
+    const sg = {};
+    tp.forEach(k => { const o = T.find(x => x.k === k); if (o && o.groups) sg[k] = groupOf(o, it, t, kd); });
+    return {tp, kd, gr: gradesOf(it, t), sg};
   }
   // English materials: the same pattern on every page
   const ENGLISH = /(?:^|[^a-z])(?:english|freebie|worksheet|the|for|and|of|with|my|your|happy)(?:[^a-z]|$)|אנגלית/;

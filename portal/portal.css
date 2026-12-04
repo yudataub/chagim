@@ -175,3 +175,9 @@ footer p a{text-decoration:underline}
 .rt.mine button.on{color:#f59e0b}
 .rt .rv{font-size:12px;color:#8a8fa8;margin-inline-start:6px;white-space:nowrap}
 .rt.has .rv{color:#92400e;font-weight:700}
+/* a topic split into parts (topics.js groups, 4.12.2026): one heading per part */
+.sgs{margin:26px 0 8px}
+.sgs h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px;padding:0 0 8px;border-bottom:3px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.sgs h4 button{font:inherit;font-size:1.25rem;font-weight:800;color:var(--c);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sgs h4 button:hover{text-decoration:underline}
+.sgs h4 small{font-size:.9rem;font-weight:500;color:#64748b}

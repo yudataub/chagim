@@ -36,7 +36,7 @@ const rateText = r => r.count ? `${r.avg.toFixed(1)} (${r.count})` : "דרגו";
 const saveFav = () => { try { localStorage.setItem(LSK, JSON.stringify([...FAV])); } catch (e) {} };
 
 let ITEMS = [], OWN = null, shown = 48;
-const state = {q: "", tp: "", kd: "", gr: "", gu: "", fav: "", so: ""};
+const state = {q: "", tp: "", sg: "", kd: "", gr: "", gu: "", fav: "", so: ""};
 const main = document.getElementById("main"), qEl = document.getElementById("q");
 
 // ---- the address keeps the choice, so a teacher can send a colleague the exact list ----
@@ -51,6 +51,7 @@ function readHash() {
   if (moved(p.get("tp"), p)) return;
   Object.keys(state).forEach(k => state[k] = p.get(k) || "");
   if (state.tp && !TP[state.tp]) state.tp = ""; if (state.kd && !KD[state.kd]) state.kd = "";
+  if (state.sg && !(groupsOf(state.tp) || []).some(g => g.k === state.sg)) state.sg = "";
   qEl.value = state.q; document.getElementById("search").classList.toggle("has", !!state.q);
 }
 function writeHash(push) {
@@ -58,7 +59,9 @@ function writeHash(push) {
   const h = p.toString(), url = location.pathname + location.search + (h ? "#" + h : "");
   if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
 }
-function go(patch, push = true) { if (patch.tp && moved(patch.tp, Object.entries(Object.assign({}, state, patch)).filter(e => e[1]))) return; Object.assign(state, patch); shown = 48; writeHash(push); render(); if (push) window.scrollTo({top: isHome() ? 0 : document.querySelector("main").offsetTop - 4}); }
+// a topic split into parts (topics.js groups): its parts, or null
+const groupsOf = tp => (TP[tp] && TP[tp].groups) || null;
+function go(patch, push = true) { if ("tp" in patch && patch.tp !== state.tp && !("sg" in patch)) patch = Object.assign({sg: ""}, patch); if (patch.tp && moved(patch.tp, Object.entries(Object.assign({}, state, patch)).filter(e => e[1]))) return; Object.assign(state, patch); shown = 48; writeHash(push); render(); if (push) window.scrollTo({top: isHome() ? 0 : document.querySelector("main").offsetTop - 4}); }
 const isHome = () => !state.q && !state.tp && !state.kd && !state.gr && !state.fav;
 
 // ---- data: the holidays catalog's own files (the parts of this page's tabs), so every new material shows here by itself ----
@@ -92,7 +95,7 @@ function viewHref(f) {
   return u;
 }
 function prep(a) {
-  ITEMS = a.map(it => { const r = classify(it, PAGE); it._tp = r.tp; it._kd = r.kd; it._gr = r.gr; it._n = norm(it.t); it._th = thumbOf(it); it._own = 0; return it; });
+  ITEMS = a.map(it => { const r = classify(it, PAGE); it._tp = r.tp; it._kd = r.kd; it._gr = r.gr; it._sg = r.sg; it._n = norm(it.t); it._th = thumbOf(it); it._own = 0; return it; });
   markOwn();
 }
 function markOwn() { if (OWN) ITEMS.forEach(i => i._own = i._mine || OWN.has(ownKey(i.files[0].u)) ? 1 : 0); }
@@ -105,7 +108,7 @@ function addMine() {
     const add = cs.filter(c => !have.has(c.href) && (!PAGE.keep || PAGE.keep(c.t) || (PAGE.keepHref && PAGE.keepHref.test(c.href)))).map(c => {
       const id = "kt_" + c.href.replace(/^https?:\/\/[^/]+\//, "").replace(/[^\w.-]+/g, "_");   // a Firestore id has no "/"
       const it = {t: c.t, c: c.game ? "game" : "pres", im: c.img || "", files: [{id, u: c.href, f: c.game ? "game" : "web"}]};
-      const r = classify(it, PAGE); it._tp = r.tp; it._kd = r.kd; it._gr = r.gr; it._n = norm(it.t); it._th = thumbOf(it);
+      const r = classify(it, PAGE); it._tp = r.tp; it._kd = r.kd; it._gr = r.gr; it._sg = r.sg; it._n = norm(it.t); it._th = thumbOf(it);
       it._own = 1; it._mine = 1; return it;
     });
     if (!add.length) return;
@@ -118,6 +121,7 @@ function addMine() {
 function match(it, skip) {
   if (state.fav && !FAV.has(keyOf(it))) return false;
   if (skip !== "tp" && state.tp && !it._tp.includes(state.tp)) return false;
+  if (skip !== "sg" && state.sg && state.tp && it._sg[state.tp] !== state.sg) return false;
   if (skip !== "kd" && state.kd && it._kd !== state.kd) return false;
   if (skip !== "gr" && state.gr && !(it._gr.includes(state.gr) || (state.gu && !it._gr.length))) return false;
   if (state.q) { const ws = norm(state.q).split(/\s+/).filter(Boolean); if (!ws.every(w => it._n.includes(w))) return false; }
@@ -169,24 +173,36 @@ function cardHtml(it) {
       <div class="btns">${btns}</div></div></div>`;
 }
 function mineFill() { if (window.renderMine && PAGE.mine) window.renderMine(document.getElementById("minebox"), PAGE.mine); }
+// a topic with parts, no part chosen: each part under its own heading, in the order of topics.js (a long part shows its
+// first cards and a button to the whole part)
+const SEC = 12;
+function sections(items, gs) {
+  const by = {}; items.forEach(i => (by[i._sg[state.tp]] = by[i._sg[state.tp]] || []).push(i));
+  return gs.filter(g => by[g.k]).map(g => { const a = by[g.k];
+    return `<section class="sgs" style="--c:${g.c}"><h4><button data-go='{"sg":"${g.k}"}'><span class="em">${g.e}</span>${esc(g.l)}</button><small>${a.length} · ${esc(g.d)}</small></h4>
+      <div class="grid">${a.slice(0, SEC).map(cardHtml).join("")}</div>
+      ${a.length > SEC ? `<button class="more" data-go='{"sg":"${g.k}"}'>לכל ${a.length} החומרים ב„${esc(g.l.split(" – ")[0])}”</button>` : ""}</section>`; }).join("");
+}
 function renderResults() {
   const items = sorted(ITEMS.filter(i => match(i)));
   const ct = count(ITEMS.filter(i => match(i, "tp")), i => i._tp), ck = count(ITEMS.filter(i => match(i, "kd")), i => [i._kd]);
   const gBase = ITEMS.filter(i => match(i, "gr")), cg = count(gBase, i => i._gr), noGr = state.gr ? gBase.filter(i => !i._gr.length).length : 0;
-  const tp = TP[state.tp], kd = KD[state.kd];
-  const head = state.fav ? "♥ השמורים שלי" : state.q ? `חיפוש: „${esc(state.q)}”` : tp ? `${tp.e} ${tp.l}` : kd ? `${kd.e} ${kd.l}` : `🎒 ${state.gr}`;
+  const tp = TP[state.tp], kd = KD[state.kd], gs = groupsOf(state.tp), sgo = gs && gs.find(g => g.k === state.sg);
+  const cs = gs ? count(ITEMS.filter(i => match(i, "sg")), i => [i._sg[state.tp]]) : null;
+  const head = state.fav ? "♥ השמורים שלי" : state.q ? `חיפוש: „${esc(state.q)}”` : sgo ? `${sgo.e} ${sgo.l}` : tp ? `${tp.e} ${tp.l}` : kd ? `${kd.e} ${kd.l}` : `🎒 ${state.gr}`;
   const subs = [tp && (state.q || state.fav) ? tp.l : "", kd && (tp || state.q || state.fav) ? kd.l : "", state.gr && (tp || kd || state.q || state.fav) ? state.gr : ""].filter(Boolean).join(" · ");
   const chips = (list, cnt, key, cur) => `<button class="chip${cur ? "" : " on"}" data-go='{"${key}":""}'>הכול</button>` +
     list.filter(o => cnt[o.k] || o.k === cur).sort((x, y) => (y.k === cur) - (x.k === cur)).map(o => `<button class="chip${o.k === cur ? " on" : ""}" style="--c:${o.c}" data-go='{"${key}":"${o.k === cur ? "" : o.k}"}'>${o.e} ${o.l.split(" – ")[0]}<small>${cnt[o.k] || 0}</small></button>`).join("");
   main.innerHTML = `<div class="bar">
       <div class="barhead"><button class="back" data-home="1">→ כל הנושאים</button>
-        <h3>${head}<small>${items.length.toLocaleString()} חומרים${subs ? " · " + esc(subs) : ""}${tp && !state.q && !kd && !state.gr ? " · " + tp.d : ""}</small></h3>
+        <h3>${head}<small>${items.length.toLocaleString()} חומרים${subs ? " · " + esc(subs) : ""}${sgo ? " · " + esc(tp.l) : ""}${tp && !state.q && !kd && !state.gr ? " · " + (sgo || tp).d : ""}</small></h3>
         <div class="selects">
           <select id="gsel" aria-label="כיתה"><option value="">כל הכיתות</option>${GRADES.filter(g => cg[g] || g === state.gr).map(g => `<option${g === state.gr ? " selected" : ""} value="${g}">${g} (${cg[g] || 0})</option>`).join("")}</select>
           <select id="ssel" aria-label="סדר"><option value="">המדורגים תחילה</option><option value="abc"${state.so === "abc" ? " selected" : ""}>לפי א-ב</option></select></div></div>
       <div class="frow"><span class="lbl">נושא</span>${chips(TOPICS, ct, "tp", state.tp)}</div>
+      ${gs ? `<div class="frow"><span class="lbl">חלק</span>${chips(gs, cs, "sg", state.sg)}</div>` : ""}
       <div class="frow"><span class="lbl">סוג</span>${chips(KINDS, ck, "kd", state.kd)}</div></div>
-    ${items.length ? `<div class="grid">${items.slice(0, shown).map(cardHtml).join("")}</div>` +
+    ${items.length && gs && !state.sg && !state.q ? sections(items, gs) : items.length ? `<div class="grid">${items.slice(0, shown).map(cardHtml).join("")}</div>` +
         (items.length > shown ? `<button class="more" id="more">עוד ${Math.min(48, items.length - shown)} חומרים (נשארו ${(items.length - shown).toLocaleString()})</button>` : "")
       : `<div class="empty"><span class="em">🔦</span>לא מצאנו חומרים בצירוף הזה.<br>${state.q && (state.tp || state.kd || state.gr) ? `<button data-go='{"tp":"","kd":"","gr":""}'>לחפש „${esc(state.q)}” בכל חומרי ${esc(PAGE.of)}</button>` : `<button data-home="1">חזרה לכל הנושאים</button>`}</div>`}
     ${state.gr && noGr ? `<div class="note">${state.gu ? `מוצגים גם ${noGr.toLocaleString()} חומרים שלא צוינה בהם כיתה. <button data-go='{"gu":""}'>להציג רק ${state.gr}</button>`
@@ -216,8 +232,8 @@ main.addEventListener("click", e => {
   if (b.id === "more") { const y = window.scrollY; shown += 48; renderResults(); window.scrollTo(0, y); return; }
   if (b.dataset.fav) { const k = b.closest(".card").dataset.id; FAV.has(k) ? FAV.delete(k) : FAV.add(k); saveFav();
     b.classList.toggle("on", FAV.has(k)); b.textContent = FAV.has(k) ? "♥" : "♡"; if (state.fav && !FAV.has(k)) render(); return; }
-  if (b.dataset.home) { qEl.value = ""; document.getElementById("search").classList.remove("has"); return go({q: "", tp: "", kd: "", gr: "", gu: "", fav: ""}); }
-  if (b.dataset.quick) return go(Object.assign({q: "", tp: "", kd: "", gr: "", gu: "", fav: ""}, QUICK[+b.dataset.quick][3]));
+  if (b.dataset.home) { qEl.value = ""; document.getElementById("search").classList.remove("has"); return go({q: "", tp: "", sg: "", kd: "", gr: "", gu: "", fav: ""}); }
+  if (b.dataset.quick) return go(Object.assign({q: "", tp: "", sg: "", kd: "", gr: "", gu: "", fav: ""}, QUICK[+b.dataset.quick][3]));
   const patch = JSON.parse(b.dataset.go), home = isHome();
   go(patch, home || b.classList.contains("badge"));
 });
