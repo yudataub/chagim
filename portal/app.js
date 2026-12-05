@@ -77,6 +77,8 @@ function loadData() {
 const stripT = it => { if (PAGE.strip) it.t = it.t.replace(PAGE.strip, ""); return it; };
 const ownKey = u => { const m = u.match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|(?:document|presentation|spreadsheets)\/d\/|open\?id=|drive\/folders\/)([\w-]{20,})/); return m ? m[1] : u; };
 function thumbOf(it) {
+  const pic = PAGE.PICS && PAGE.PICS[it.files[0].id];   // a hand-chosen card picture (pics.js) wins
+  if (pic) return {src: abs(pic)};
   if (it.im && it.im.includes("/ach/")) return null;   // Achiya's own banner, the same on every card
   if (it.im) return {src: abs(it.im)};
   for (const f of it.files) {

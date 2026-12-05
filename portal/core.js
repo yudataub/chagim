@@ -101,6 +101,8 @@
   const ENGLISH = /(?:^|[^a-z])(?:english|freebie|worksheet|the|for|and|of|with|my|your|happy)(?:[^a-z]|$)|אנגלית/;
   const api = {KINDS, GRADES, classify, norm, w, x, any, ENGLISH,
     topics(make) { const page = root.PAGE || (root.PAGE = {}); page.TOPICS = make(api); return page.TOPICS; },
-    sort(map) { const page = root.PAGE || (root.PAGE = {}); page.SORT = map; return map; }};
+    sort(map) { const page = root.PAGE || (root.PAGE = {}); page.SORT = map; return map; },
+    // a card picture chosen by hand for a material (<page>/pics.js, the user 5.12.2026: "אין קשר בין התמונה של הכרטיס לשיר")
+    pics(map) { const page = root.PAGE || (root.PAGE = {}); page.PICS = Object.assign(page.PICS || {}, map); return map; }};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.PORTAL = api;
 })(typeof window !== "undefined" ? window : globalThis);
