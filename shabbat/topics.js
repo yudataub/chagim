@@ -25,3 +25,22 @@ PORTAL.topics(({w, x, any}) => [
     {k: "months", l: "החודשים, המולד והלבנה", e: "🌕", c: "#c2410c", d: "סמל החודש ומאורעותיו · מולד הירח · קידוש לבנה", tabs: ["rosh-chodesh"],
      r: any(w("סמל", "סמלים", "כסלו", "כסליו", "חשון", "חשוון", "מרחשוון", "מר חשון", "טבת", "שבט", "אדר", "ניסן", "אייר", "סיון", "תמוז", "אלול", "תשרי", "לבנה", "הלבנה", "מולד", "ירח", "עיבור", "קידוש החודש"), x("מר"))},
 ]);
+
+// The parts inside each subject (hand_sort/parts.py, 5.12.2026: the user, "תעשה בבת אחת ככה לכל החגים"). Every material is
+// sorted by hand (sort.js); these patterns only place a material that came later. rest: the part that takes the rest.
+(({w, x, any}) => {
+  const G = {
+  };
+  const page = globalThis.PAGE || window.PAGE;
+  page.TOPICS.forEach(t => { if (G[t.k]) t.groups = G[t.k]; });
+  if (page.general) page.general.groups = [
+    {k: "gn_review", l: "חידונים, משחקים וחזרה על כל שבת", e: "🎯", c: "#6366f1", d: "לסיום הלימוד · לכל הכיתה"},
+    {k: "gn_booklet", l: "חוברות ומקבצים על שבת", e: "📒", c: "#4f46e5", d: "הרבה חומר במקום אחד"},
+    {k: "gn_lesson", l: "מערכי שיעור ומצגות על שבת", e: "🧑‍🏫", c: "#4338ca", d: "מה זה שבת · למורה"},
+    {k: "gn_young", l: "לגן ולגיל הרך", e: "🧸", c: "#8b5cf6", d: "שבת לקטנים"},
+    {k: "gn_color", l: "דפי צביעה ויצירה", e: "🖍️", c: "#9333ea", d: "צביעה · גזירה · יצירה"},
+    {k: "gn_decor", l: "קישוט הכיתה, לוחות ושלטים", e: "🖼️", c: "#7c3aed", d: "קירות תוכן · כותרות · שלטים"},
+    {k: "gn_gift", l: "צ'ופרים, ברכות וכרטיסים", e: "🎁", c: "#a855f7", d: "מתנות קטנות לתלמידים ולהורים"},
+    {k: "gn_unclear", l: "עוד חומרים לשבת (בלי שם מפורש)", e: "📂", c: "#64748b", d: "השם לא מגלה מה בפנים – כדאי לפתוח ולראות", rest: true},
+  ];
+})(PORTAL);
