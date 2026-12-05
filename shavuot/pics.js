@@ -7,3 +7,6 @@ PORTAL.pics({
 "od_אומותהעולםשיר9299636": "shavuot/img/rec/836d1ed49cda.webp",
 "od_חמדהיקרה13097528": "shavuot/img/rec/f2015031f780.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"od_שאלותחזרהמגילתרותפרקב19701": "shavuot/img/pic/b7a9d111880f.webp",
+"od_מתןתורהבאמנותחלקא13779576": "shavuot/img/pic/20f7fbeb51fc.webp"});

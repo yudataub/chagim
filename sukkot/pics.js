@@ -11,3 +11,7 @@ PORTAL.pics({
 "1jWtHcOUIEq3RYsRIn01N6Jr1CkunzKXv": "sukkot/img/rec/856ca75bacec.webp",
 "1UBzUCfqmRsVE0IRltUpuKrebl6zShLhc": "sukkot/img/rec/c20d9e436338.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_ydaeducationgovilfileshemedhakhelsk6pptx": "sukkot/img/pic/6e9d5d3bee87.webp",
+"u_aeducationgovilfileshemedshmitashk28pptx": "sukkot/img/pic/706843438af3.webp",
+"1yf3f-lrHeRz6P1XX3SSOCpD5gJF_FN-s": "sukkot/img/pic/34c7efef1d84.webp"});

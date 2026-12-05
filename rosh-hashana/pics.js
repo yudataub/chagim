@@ -11,3 +11,6 @@ PORTAL.pics({
 "od_ניגוןכתיבהוחתימהטובה1106837": "rosh-hashana/img/rec/eb35b12553a8.webp",
 "od_בחודשאלולתוקעיםבשופרשיריםלילדיםרביאלתרזל656640": "rosh-hashana/img/rec/9a5becddc2cb.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_aeducationgovilfileshemedshmitashk28pptx": "rosh-hashana/img/pic/706843438af3.webp",
+"od_יצירתמחזורלרהלגן650012": "rosh-hashana/img/pic/4ba04ee08789.webp"});

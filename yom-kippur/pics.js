@@ -18,3 +18,5 @@ PORTAL.pics({
 "od_שירסיפוררלוייצחקבנות4297912": "yom-kippur/img/rec/f71b1e99c78c.webp",
 "od_9יוםהכיפורים5427982": "yom-kippur/img/rec/72a688ee52b5.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_aeducationgovilfileshemedshmitashk28pptx": "yom-kippur/img/pic/706843438af3.webp"});

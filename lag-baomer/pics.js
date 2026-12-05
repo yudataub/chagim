@@ -26,3 +26,5 @@ PORTAL.pics({
 "od_תולדותאהרןבריוחאי933141": "lag-baomer/img/rec/e56b8292aebb.webp",
 "od_תנולימומהיצא605044": "lag-baomer/img/rec/199e6803eb39.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"od_ענינאדיומאלגבעומרחוברתבוגרים253205": "lag-baomer/img/pic/77b44b18a2aa.webp"});

@@ -11,3 +11,7 @@ PORTAL.pics({
 "13bz5CZ637-9sLFESLFkJG9P-CJONx4P-": "iyar/img/rec/3cbf4a6a58d3.webp",
 "1Al5wulpOg6-6g7rzq_vxj8nAfkAdG18k": "iyar/img/rec/dffef85094e0.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_jerusalem123mycanvasite": "iyar/img/pic/34d4e2628980.webp",
+"u_tamari1234mycanvasitedagn3ojnte": "iyar/img/pic/3153c984e8b9.webp",
+"1NgqK0IOGiVGWgd0BIQmLtd48GVWBJFkw": "iyar/img/pic/75d260a959b5.webp"});

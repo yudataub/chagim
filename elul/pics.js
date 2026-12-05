@@ -37,3 +37,10 @@ PORTAL.pics({
 "od_אולפנישאמילהולדתהבעשטשמעמנחםשטרן5913216": "elul/img/rec/d0522d341f5f.webp",
 "od_בחודשאלולעםכלהמילים688896": "elul/img/rec/35922a8bb314.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_coilספרייהודהטאובשונותסליחותבכיתהנעם1pdf": "elul/img/pic/f8cf226261ee.webp",
+"u_aeducationgovilfileshemedshmitashk28pptx": "elul/img/pic/706843438af3.webp",
+"od_דףעלתשובה19289": "elul/img/pic/81741e3d92dc.webp",
+"od_001כלאלול25529337": "elul/img/pic/6d93672beaf4.webp",
+"od_חידותלחידוןשנההבאה13806": "elul/img/pic/9fd47ec3eb1b.webp",
+"od_רשימתשיריםלחודשאלול15580": "elul/img/pic/e28fbe63ab81.webp"});

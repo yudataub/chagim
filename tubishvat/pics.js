@@ -20,3 +20,6 @@ PORTAL.pics({
 "od_שוקיושחרפרושברכתהמזוןסיפור16646038": "tubishvat/img/rec/b77277648a95.webp",
 "od_מהאשלםלה3684038": "tubishvat/img/rec/93718e7c73d4.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_ucationgovilfileshemedrabanimshkz215pptx": "tubishvat/img/pic/7bf25cf37d17.webp",
+"od_מעיןשלוש82314": "tubishvat/img/pic/810b56213779.webp"});

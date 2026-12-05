@@ -7,3 +7,5 @@ PORTAL.pics({
 "16QFBiACN1BUAl8W45cM8Jfjkw59UduSU": "bein-hametzarim/img/rec/bb00be75b358.webp",
 "1QPfI7tNQuORk-Qxv66B8w8T7E7JXkepg": "bein-hametzarim/img/rec/6285ba5e2a3e.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_sharegooglecwmqo2w9hgyg9n68h": "bein-hametzarim/img/pic/c06158453bb9.webp"});

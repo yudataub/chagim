@@ -56,3 +56,8 @@ PORTAL.pics({
 "od_שבשפלנו2898414": "pesach/img/rec/8e3ecf35a795.webp",
 "od_ד12שירמשירוןפסח12ב4כוסותגאולהאבריימי170336": "pesach/img/rec/40e405cf9864.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_educationgovilfileshemeddigitaliher2docx": "pesach/img/pic/e9ede463d433.webp",
+"rs_197_YKrIGpHScrKylXGPLldRD_vyLsEHy": "pesach/img/pic/b9f81ddfc6cf.webp",
+"1DMKyj39iUbnAev0obaco5rC-MIpaxfTA": "pesach/img/pic/c8e3962fa7e8.webp",
+"1PIrh0ow5ujjA6JLSWej9WtEBdaFROXOs": "pesach/img/pic/7973d41487d4.webp"});

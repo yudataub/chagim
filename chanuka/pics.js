@@ -85,3 +85,9 @@ PORTAL.pics({
 "od_כיטובחסדךמחייםחנוכהקולתודהגבריםכגכסלותשע2591465": "chanuka/img/rec/606db20f3df7.webp",
 "od_סודהסופגניה5966603": "chanuka/img/rec/8e25c7868c89.webp"
 });
+// the file as it looks (its first page, or the page's own picture) for a card that had no picture or a Drive thumbnail that does not load (5.12.2026)
+PORTAL.pics({"u_ucationgovilfileshemedrabanimshkz198pptx": "chanuka/img/pic/bda32d91f344.webp",
+"od_בוחןמנהלחנוכהתשובות13563": "chanuka/img/pic/0b3160921fc5.webp",
+"x_13a4ce651422": "chanuka/img/pic/556e33d0d999.webp",
+"x_9e0142f00aaa": "chanuka/img/pic/c178efb8b4ba.webp",
+"18qES1SwOPhdm410of7RR_an_CgSOusOv": "chanuka/img/pic/787563e07874.webp"});
