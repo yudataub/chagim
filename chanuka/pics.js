@@ -1,5 +1,5 @@
-// Hanukkah page: card pictures chosen by hand (the user, 5.12.2026: songs whose card picture had nothing to do with the song).
-// id -> picture (relative to chagim/). Song cards: a picture of the song's subject from the image library + the song's name.
+// chanuka page: card pictures chosen by hand (the user, 5.12.2026: a recording's card showed one picture for every recording).
+// id -> picture (relative to chagim/): a picture of the recording's subject from the image library + its name.
 PORTAL.pics({
 "u_didli0xrzh": "chanuka/img/songs/859992124a4d.webp",
 "1crtYBhdT6PS5oCu0LW700i19Yf3mOKH-": "chanuka/img/songs/5f71294eda79.webp",
@@ -53,5 +53,35 @@ PORTAL.pics({
 "ach_172708": "chanuka/img/songs/b4a4785591b6.webp",
 "ach_162327": "chanuka/img/songs/374ae1249dd4.webp",
 "ach_225841": "chanuka/img/songs/fd1e05b7dc8b.webp",
-"x_1e0fed1efa5b": "chanuka/img/songs/85abdcac864d.webp"
+"x_1e0fed1efa5b": "chanuka/img/songs/85abdcac864d.webp",
+"u_openspotifycomshow5hpokw3pfh0ukkxnesrfbt": "chanuka/img/rec/7a66b1a4269a.webp",
+"0BwpslM9oBm3pMk8wcWstZDd2SDFiSzlDYmpxZ0NGTV8welJZ": "chanuka/img/rec/fba8d93f78dd.webp",
+"1Z3YSQ1PReeCCh66nkHNQtyx1YMP98WsE": "chanuka/img/rec/887c4aea7241.webp",
+"11LEKkJq_P2Qh5IEakey6FEsquAiqiyL0": "chanuka/img/rec/d1940a01e722.webp",
+"1z1S4OrhGlmGLlyMJ8Rr3cH-0EjOYbU1C": "chanuka/img/rec/9094f01a4b37.webp",
+"1IOi3m8GDCi0_d9ZnuYcK9FPK7FjPQgkz": "chanuka/img/rec/ccef79829eba.webp",
+"1OpV_vc42QWjy2sMcFKqBiBuf0UU_-p8J": "chanuka/img/rec/843848a01bad.webp",
+"1Wqh_QIItTIR5WBrNCQvwcdIM09c6zZJO": "chanuka/img/rec/408272116f8e.webp",
+"16csBjhRrfTpoRXxkLrnC5QZFa8qNQv8K": "chanuka/img/rec/280750e318cc.webp",
+"1Uoip9EdPKOzRk4leLczUtpNvdB8fHx7W": "chanuka/img/rec/bfa423798f56.webp",
+"1Yr2PDN2_lHGyk8clbw0Gv8JyaRcQ7exu": "chanuka/img/rec/70ab20050552.webp",
+"1i7yOdN-ApgHLzHTDqA3tWcfhU4fPV55b": "chanuka/img/rec/decc3a810ac4.webp",
+"1cAl9DcKD_K0ZmCtWdlfLoRBEACHxTFeU": "chanuka/img/rec/0df958005422.webp",
+"1wMB_bWreiGMMSl6Krt7XQw4sfWA9CgFB": "chanuka/img/rec/bfec0beefe3f.webp",
+"1V8NuFtAbn7Yb3ZnZrC2tKRoGYic-mVi-": "chanuka/img/rec/b61da5aef066.webp",
+"1XGfO575FR2LbjeMKjnqiNw8pc_a9_PEg": "chanuka/img/rec/212375e22583.webp",
+"1PcSHlklMneTp56a_TZHtTFqvqYhBD8au": "chanuka/img/rec/5d0950cc7285.webp",
+"17Yn1uxsOxlLVIwyHuzav9l0rz6sA6LYq": "chanuka/img/rec/65ae0ed669f6.webp",
+"1vNTftKkeKKfY_8yrifKkNS-NB6PBrGqj": "chanuka/img/rec/0f5d70fbfa7f.webp",
+"1Z9G4NCzKOZbvAKdNbKlOvk_cb-nds3Vf": "chanuka/img/rec/4bff303c07dd.webp",
+"1cfrYkeRrrrJv3QBEbG090oIOHoKxEQU9": "chanuka/img/rec/a4e28d539274.webp",
+"od_חנוכהמשפחתי10561036": "chanuka/img/rec/86391da91a60.webp",
+"od_AUD20211128WA0079780748": "chanuka/img/rec/c54ae8c14616.webp",
+"od_ארבעועודארבעשמונהחנוכהקולתודהגבריםדטבתתש3197819": "chanuka/img/rec/47c908799c7f.webp",
+"od_ההודייהאינהבטילהלעולםחנוכהקולתודהגבריםכא2089002": "chanuka/img/rec/388895ca0b8e.webp",
+"od_הרבלוגסיחנוכהלהללולהודותקולתודהגבריםכבכס1236105": "chanuka/img/rec/2a6824a56da4.webp",
+"od_חנוכהחינוךלהללוהודיהקולתודהגבריםכזכסלותש1852271": "chanuka/img/rec/3d140c184cc9.webp",
+"od_חרוזישמונהליוםשמונהחנוכהקולתודהגבריםבטבת3300541": "chanuka/img/rec/574fcddddd50.webp",
+"od_כיטובחסדךמחייםחנוכהקולתודהגבריםכגכסלותשע2591465": "chanuka/img/rec/606db20f3df7.webp",
+"od_סודהסופגניה5966603": "chanuka/img/rec/8e25c7868c89.webp"
 });
