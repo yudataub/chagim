@@ -43,7 +43,7 @@ PORTAL.pics({
 "od_באנוחושךלגרש1172270": "chanuka/img/songs/dcca78a44a9b.webp",
 "od_חנוכיהלייש989828": "chanuka/img/songs/c42ee3fc06d8.webp",
 "od_שירמעוזצורישועתישייכותולחנוכהקולתודהגברי1811544": "chanuka/img/songs/747b3a4ee521.webp",
-"od_שירדוראיתןעלמשקלכדקטן3922715": "chanuka/img/songs/4f52668eb951.webp",
+"od_שירדוראיתןעלמשקלכדקטן3922715": "chanuka/img/songs/4f52668eb951-pres.webp",
 "od_שירהחשךברחהאורחזר4911226": "chanuka/img/songs/d40c0e7f0c06.webp",
 "od_שירהודיהעלהחושךלחנוכהעלמנגינתכיהרבית5978467": "chanuka/img/songs/0f08e4421e19.webp",
 "ach_161709": "chanuka/img/songs/49f481b80f2b.webp",
