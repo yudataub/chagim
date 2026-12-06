@@ -283,6 +283,15 @@ const emh = document.getElementById("emhero");
 if (emh) emh.addEventListener("click", () => { emh.classList.remove("dance"); void emh.offsetWidth; emh.classList.add("dance"); });
 
 readHash();
+// the page's AI bot right under the header (6.12.2026, the chanuka bot) – PAGE.bot {u, t, d, ph}; same box as the catalogs' D.bot
+if (PAGE.bot) {
+  const B = PAGE.bot, full = `<a href="${esc(B.u)}" target="_blank" rel="noopener">פתיחת הבוט במסך מלא ←</a>`;
+  document.querySelector("header").insertAdjacentHTML("afterend", `<form class="botbox" id="botbox"><b>${esc(B.t)}</b>${B.d ? `<span>${esc(B.d)}</span>` : ""}<div><input id="botq" placeholder="${esc(B.ph || "")}" autocomplete="off" aria-label="שאלה לבוט"><button>שאלו</button></div>${full}</form>`);
+  document.getElementById("botbox").onsubmit = e => {
+    e.preventDefault(); const q = document.getElementById("botq").value.trim(); if (!q) return;
+    e.target.innerHTML = `<b>${esc(B.t)}</b><iframe src="${esc(B.u)}?embed=1&q=${encodeURIComponent(q)}" title="${esc(B.t)}"></iframe>${full}`;
+  };
+}
 loadData().then(a => { prep(a);
   document.getElementById("sub").textContent = `${ITEMS.length.toLocaleString()} חומרים ל${PAGE.forWhat} – מסודרים לפי נושא, לפי סוג ולפי כיתה`;
   render(); addMine();
