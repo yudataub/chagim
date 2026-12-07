@@ -1,6 +1,7 @@
 // Hanukkah page: every material sorted by hand into its subject, part and kind (the user, 4.12.2026: "כל אחד למקומו ממוין נכון").
 // id -> "kind|subject:part,…" (an empty kind = the computed one). Written by a one-off sort; a material not here is sorted by topics.js.
-PORTAL.sort({"u_g1s7XfYHIfSxJJGgSFFlm8Cg7mLON4kUM":"|general:gn_booklet",
+PORTAL.sort({"od_לקטטובסדרהדלקתנרותחנוכה5659459":"booklet|halacha:hl_bracha,songs:books",
+"u_g1s7XfYHIfSxJJGgSFFlm8Cg7mLON4kUM":"|general:gn_booklet",
 "u_g1_8bnSYz14ezzYOuJDgSgzC2tH7CuhU":"|story:st_after",
 "u_g1BvKrS_ulrEzvunD91BlAXBTV4LnD0Gz":"|thought:th_gemara",
 "u_g1Fv8Of0FWH03YkUtlV7UC_X362Srw06R_":"|halacha:hl_bracha",
