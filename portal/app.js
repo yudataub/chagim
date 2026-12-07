@@ -166,7 +166,8 @@ function cardHtml(it) {
   const th = `<a class="th${t ? "" : " noimg"}${t && t.vid ? " vid" : ""}" style="--b:color-mix(in srgb,${kd.c} 14%,#fff)" href="${href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">` +
     (t ? `<img src="${esc(t.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')">` : "") + `<span class="fb">${kd.e}</span></a>`;
   const tps = it._tp.filter(x => x !== state.tp && x !== "general").slice(0, 2).map(x => `<button class="badge t" style="--c:${TP[x].c}" data-go='{"tp":"${x}"}' title="לכל החומרים בנושא">${TP[x].e} ${TP[x].l.split(/[,–]/)[0]}</button>`).join("");
-  const btns = it.files.slice(0, 20).map(f => {   // 6.12.2026: joined cards (a game's 8 pages, an album's tracks) show every file const fk = fmtOf(f), m = FMT[fk] || FMT.web, ach = f.f.startsWith("achiya:");
+  const btns = it.files.slice(0, 20).map(f => {   // 6.12.2026: joined cards (a game's 8 pages, an album's tracks) show every file
+    const fk = fmtOf(f), m = FMT[fk] || FMT.web, ach = f.f.startsWith("achiya:");
     return `<a class="btn" style="color:${m[2]};background:${m[3]};border-color:${m[3]}" href="${esc(viewHref(f))}" target="_blank" rel="noopener">${ach ? "באתר אחיה" : VERB[fk] || m[1]}${f.z ? ` <span class="sz">· ${esc(f.z)}</span>` : ""}</a>`; }).join("");
   const r = rating(it), mine = MINE[k] || 0;
   const stars = [1, 2, 3, 4, 5].map(v => `<button class="${v <= (mine || Math.round(r.avg)) ? "on" : ""}" data-rate="${v}" aria-label="דירוג ${v} מתוך 5">★</button>`).join("");
