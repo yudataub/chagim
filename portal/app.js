@@ -145,7 +145,7 @@ const count = (arr, f) => { const c = {}; arr.forEach(i => f(i).forEach(k => c[k
 function renderHome() {
   const ct = count(ITEMS, i => i._tp), ck = count(ITEMS, i => [i._kd]), cg = count(ITEMS, i => i._gr);
   const nf = ITEMS.filter(i => FAV.has(keyOf(i))).length;
-  main.innerHTML = `<div id="minebox"></div>
+  main.innerHTML = `${picksBox(ITEMS)}<div id="minebox"></div>
     <h2>⚡ מה צריך עכשיו?</h2><p class="lead">קיצורי דרך לבקשות הנפוצות – לחיצה אחת ואתם שם</p>
     <div class="quick">${QUICK.map((q, i) => `<button data-quick="${i}"><span class="em">${q[0]}</span><span>${q[1]}<small>${q[2]}</small></span></button>`).join("")}
       ${nf ? `<button data-go='{"fav":"1"}'><span class="em">♥</span><span>השמורים שלי<small>${nf} חומרים ששמרתם</small></span></button>` : ""}</div>
@@ -178,6 +178,20 @@ function cardHtml(it) {
       <div class="meta">${it._own ? `<span class="badge o">⭐ של הקול החמישי</span>` : ""}${it._gr.slice(0, 3).map(g => `<span class="badge g">${g}</span>`).join("")}${tps}${it.s ? `<span class="badge">${esc(it.s)}</span>` : ""}</div>
       <div class="rt${mine ? " mine" : ""}${r.count ? " has" : ""}" title="דירוג משותף של המורים – חומר מדורג עולה לראש הרשימה">${stars}<span class="rv">${rateText(r)}</span></div>
       <div class="btns">${btns}</div></div></div>`;
+}
+// my picks (the user, 9.12.2026): what this visitor gave 5 stars goes to the top of the page, even from the third part
+let PICK_BASE = [];
+function picksInner(items) {
+  const a = sorted(items.filter(i => MINE[keyOf(i)] === 5));
+  return a.length ? `<section class="sgs picks" style="--c:#b45309"><h4><span class="ph">⭐ הנבחרים שלי</span><small>${a.length === 1 ? "חומר אחד שנתתם לו" : a.length + " חומרים שנתתם להם"} 5 כוכבים</small></h4>` +
+    `<div class="grid">${a.map(cardHtml).join("")}</div></section>` : "";
+}
+function picksBox(items) { PICK_BASE = items; return `<div id="picks">${picksInner(items)}</div>`; }
+function refreshPicks() {
+  const b = document.getElementById("picks"); if (!b) return;
+  const above = b.getBoundingClientRect().bottom <= 0, h = b.offsetHeight;
+  b.innerHTML = picksInner(PICK_BASE);
+  if (above) window.scrollBy(0, b.offsetHeight - h);   // the box is above the screen: the card in view stays where it was
 }
 function mineFill() { if (window.renderMine && PAGE.mine) window.renderMine(document.getElementById("minebox"), PAGE.mine); }
 // a topic with parts, no part chosen: each part under its own heading, in the order of topics.js (a long part shows its
@@ -214,7 +228,7 @@ function renderResults() {
       <div class="frow"><span class="lbl">נושא</span>${chips(TOPICS, ct, "tp", state.tp)}</div>
       ${gs ? `<div class="frow"><span class="lbl">חלק</span>${chips(gs, cs, "sg", state.sg)}</div>` : ""}
       <div class="frow"><span class="lbl">סוג</span>${chips(KINDS, ck, "kd", state.kd)}</div></div>
-    ${items.length && gs && !state.sg && !state.q ? sections(items, gs) : items.length ? `<div class="grid">${items.slice(0, shown).map(cardHtml).join("")}</div>` +
+    ${picksBox(state.fav ? [] : items)}${items.length && gs && !state.sg && !state.q ? sections(items, gs) : items.length ? `<div class="grid">${items.slice(0, shown).map(cardHtml).join("")}</div>` +
         (items.length > shown ? `<button class="more" id="more">עוד ${Math.min(48, items.length - shown)} חומרים (נשארו ${(items.length - shown).toLocaleString()})</button>` : "")
       : `<div class="empty"><span class="em">🔦</span>לא מצאנו חומרים בצירוף הזה.<br>${state.q && (state.tp || state.kd || state.gr) ? `<button data-go='{"tp":"","kd":"","gr":""}'>לחפש „${esc(state.q)}” בכל חומרי ${esc(PAGE.of)}</button>` : `<button data-home="1">חזרה לכל הנושאים</button>`}</div>`}
     ${state.gr && noGr ? `<div class="note">${state.gu ? `מוצגים גם ${noGr.toLocaleString()} חומרים שלא צוינה בהם כיתה. <button data-go='{"gu":""}'>להציג רק ${state.gr}</button>`
@@ -236,10 +250,11 @@ main.addEventListener("click", e => {
     const card = b.closest(".card"), k = card.dataset.id, v = +b.dataset.rate, old = MINE[k] || 0, api = window.__ratingsApi;
     if (v === old) return;
     MINE[k] = v; try { localStorage.setItem(LSM, JSON.stringify(MINE)); } catch (err) {}
-    const box = b.closest(".rt"); box.classList.add("mine");
-    box.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.rate <= v));
-    if (api) api.submitRating(k, v, old).then(() => { const it = ITEMS.find(i => keyOf(i) === k); if (!it || !box.isConnected) return;
-      const r = rating(it); box.classList.toggle("has", !!r.count); box.querySelector(".rv").textContent = rateText(r) + " · תודה!"; }).catch(err => console.error(err));
+    const boxes = () => [...document.querySelectorAll(".card")].filter(c => c.dataset.id === k).map(c => c.querySelector(".rt"));   // in "my picks" too
+    boxes().forEach(box => { box.classList.add("mine"); box.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.rate <= v)); });
+    if (v === 5 || old === 5) refreshPicks();
+    if (api) api.submitRating(k, v, old).then(() => { const it = ITEMS.find(i => keyOf(i) === k); if (!it) return;
+      const r = rating(it); boxes().forEach(box => { box.classList.toggle("has", !!r.count); box.querySelector(".rv").textContent = rateText(r) + " · תודה!"; }); }).catch(err => console.error(err));
     return;
   }
   if (b.id === "more") { const y = window.scrollY; shown += 48; renderResults(); window.scrollTo(0, y); return; }
