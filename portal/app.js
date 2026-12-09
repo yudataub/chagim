@@ -145,7 +145,7 @@ const count = (arr, f) => { const c = {}; arr.forEach(i => f(i).forEach(k => c[k
 function renderHome() {
   const ct = count(ITEMS, i => i._tp), ck = count(ITEMS, i => [i._kd]), cg = count(ITEMS, i => i._gr);
   const nf = ITEMS.filter(i => FAV.has(keyOf(i))).length;
-  main.innerHTML = `${picksBox(ITEMS)}<div id="minebox"></div>
+  main.innerHTML = `<div class="acctrow"><span class="kt-acct"></span></div>${picksBox(ITEMS)}<div id="minebox"></div>
     <h2>⚡ מה צריך עכשיו?</h2><p class="lead">קיצורי דרך לבקשות הנפוצות – לחיצה אחת ואתם שם</p>
     <div class="quick">${QUICK.map((q, i) => `<button data-quick="${i}"><span class="em">${q[0]}</span><span>${q[1]}<small>${q[2]}</small></span></button>`).join("")}
       ${nf ? `<button data-go='{"fav":"1"}'><span class="em">♥</span><span>השמורים שלי<small>${nf} חומרים ששמרתם</small></span></button>` : ""}</div>
@@ -222,7 +222,7 @@ function renderResults() {
   main.innerHTML = `<div class="bar">
       <div class="barhead"><button class="back" data-home="1">→ כל הנושאים</button>
         <h3>${head}<small>${items.length.toLocaleString()} חומרים${subs ? " · " + esc(subs) : ""}${sgo ? " · " + esc(tp.l) : ""}${tp && !state.q && !kd && !state.gr ? " · " + (sgo || tp).d : ""}</small></h3>
-        <div class="selects">
+        <div class="selects"><span class="kt-acct"></span>
           <select id="gsel" aria-label="כיתה"><option value="">כל הכיתות</option>${GRADES.filter(g => cg[g] || g === state.gr).map(g => `<option${g === state.gr ? " selected" : ""} value="${g}">${g} (${cg[g] || 0})</option>`).join("")}</select>
           <select id="ssel" aria-label="סדר"><option value="">המדורגים תחילה</option><option value="abc"${state.so === "abc" ? " selected" : ""}>לפי א-ב</option></select></div></div>
       <div class="frow"><span class="lbl">נושא</span>${chips(TOPICS, ct, "tp", state.tp)}</div>
@@ -313,4 +313,6 @@ loadData().then(a => { prep(a);
   render(); addMine();
 }).catch(() => { main.innerHTML = `<div class="empty"><span class="em">🕯️</span>לא הצלחנו לטעון את החומרים. <a href="../?full=1#${PAGE.hash}" style="text-decoration:underline">לקטלוג המלא</a></div>`; });
 window.addEventListener("ratings-ready", () => { if (ITEMS.length && !isHome()) render(); });
+// my lists came from another device (/lists/lists.js, the user 9.12.2026): read them again
+window.addEventListener("kt-lists-changed", () => { try { FAV = new Set(JSON.parse(localStorage.getItem(LSK)) || []); MINE = JSON.parse(localStorage.getItem(LSM)) || {}; } catch (e) {} if (ITEMS.length) render(); });
 fetch("https://www.kol-toda.co.il/search/mine.json").then(r => r.json()).then(a => { OWN = new Set(a); markOwn(); if (ITEMS.some(i => i._own)) render(); }).catch(() => {});
